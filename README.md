@@ -9,13 +9,14 @@ Net differences from upstream `main`, by commit:
 | Commit | Subject | Effect |
 |---|---|---|
 | `adf0dcd` | variables: make the default pool path absolute | The default `libvirt_disk_path` is absolute: `/var/lib/libvirt/pool/kubernetes`. |
+| `1b36715` | main: start the networks with the host | libvirt starts `<node>-net` when it starts itself. |
 
 ## What it creates
 
 | Object | Name | Settings |
 |---|---|---|
 | Storage pool | `pool-<pool>` | Type `dir`, directory `libvirt_disk_path`. |
-| Network, one per node | `<node>-net` | Mode `bridge` on `br0`, DHCP enabled. |
+| Network, one per node | `<node>-net` | Mode `bridge` on `br0`, DHCP enabled, autostart. |
 
 The VM cleanup of the on-demand pipeline finds a group by `pool-<group>` and `<node>-net`, where `<group>` is the value of `pool`. It refuses a pool whose directory is not `/var/lib/libvirt/pool/<group>`.
 
