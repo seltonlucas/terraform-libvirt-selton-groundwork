@@ -9,6 +9,8 @@ resource "libvirt_network" "network" {
   name   = "${var.nodes[count.index]}-net"
   mode   = "bridge"
   bridge = "br0"
+  # libvirt starts a VM with its host only when the network of the VM starts too.
+  autostart = true
   dhcp {
     enabled = true
   }
